@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn tokens mapped to botanical palette */
+    --background: 42 47% 96%;        /* cream */
+    --foreground: 110 32% 8%;        /* near-black forest */
+    --muted: 42 30% 92%;
+    --muted-foreground: 110 12% 32%;
+    --popover: 42 47% 96%;
+    --popover-foreground: 110 32% 8%;
+    --card: 42 47% 96%;
+    --card-foreground: 110 32% 8%;
+    --border: 42 20% 85%;
+    --input: 42 20% 85%;
+    --primary: 121 36% 25%;          /* deep forest */
+    --primary-foreground: 42 47% 96%;
+    --secondary: 42 30% 92%;
+    --secondary-foreground: 110 32% 8%;
+    --accent: 36 41% 52%;            /* gold/clay */
+    --accent-foreground: 42 47% 96%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 42 47% 96%;
+    --ring: 121 36% 25%;
+    --radius: 0.25rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background-color: #2E5A2A;
+    color: #FBF8F1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Subtle paper grain that complements cream backgrounds */
+  .grain-overlay {
+    position: relative;
+  }
+  .grain-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.08;
+    mix-blend-mode: multiply;
+  }
+
+  /* Editorial vertical text */
+  .vertical-rl {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* Hairline divider with botanical accent */
+  .hairline {
+    background: linear-gradient(
+      to right,
+      transparent,
+      hsl(var(--border)) 20%,
+      hsl(var(--border)) 80%,
+      transparent
+    );
+  }
+
+  /* Animated underline for editorial links */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
